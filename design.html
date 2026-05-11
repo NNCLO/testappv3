@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NNX .DESIGN — UI/UX Craftsmanship</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --c-bg: #000;
+            --c-surface: #0a0a0a;
+            --c-surface-raised: #0f0f0f;
+            --c-text: #fff;
+            --c-text-secondary: #a8a8a8;
+            --c-muted: #666;
+            --c-border-subtle: #1a1a1a;
+            --c-border-default: #2a2a2a;
+            --c-border-strong: #444;
+            --c-accent: #3b82f6;
+            --c-accent-glow: rgba(59,130,246,0.15);
+            --r-xs: 4px;
+            --r-sm: 6px;
+            --r-md: 12px;
+            --r-lg: 20px;
+            --r-full: 9999px;
+            --space-1: 4px;
+            --space-2: 8px;
+            --space-3: 12px;
+            --space-4: 16px;
+            --space-5: 24px;
+            --font-mono: 'Space Mono', monospace;
+            --transition-fast: 150ms ease;
+            --transition-smooth: 250ms cubic-bezier(0.4,0,0.2,1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: var(--c-bg);
+            background-image: radial-gradient(circle at 70% 30%, rgba(59,130,246,0.03) 0%, transparent 60%);
+            color: var(--c-text);
+            font-family: var(--font-mono);
+            font-size: 14px;
+            line-height: 1.6;
+            max-width: 520px;
+            margin: 0 auto;
+            padding: 16px 16px 40px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--c-border-subtle);
+            margin-bottom: var(--space-4);
+        }
+        .logo {
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            background: linear-gradient(135deg, #fff, #aaa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 4px rgba(255,255,255,0.3));
+        }
+        .back-link {
+            color: var(--c-text-secondary);
+            font-size: 0.75rem;
+            text-decoration: none;
+            border: 1px solid var(--c-border-strong);
+            padding: 4px 12px;
+            border-radius: var(--r-full);
+            letter-spacing: 0.08em;
+            transition: all var(--transition-smooth);
+        }
+        .back-link:hover {
+            border-color: var(--c-accent);
+            color: #fff;
+            box-shadow: 0 0 10px var(--c-accent-glow);
+        }
+
+        .design-section {
+            border: 1px solid var(--c-border-default);
+            border-radius: var(--r-lg);
+            padding: 20px 16px;
+            margin-bottom: 16px;
+            background: var(--c-surface);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+        }
+        .section-label {
+            font-size: 0.7rem;
+            color: var(--c-accent);
+            letter-spacing: 0.15em;
+            margin-bottom: 8px;
+        }
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .section-sub {
+            color: var(--c-muted);
+            font-size: 0.75rem;
+            margin-bottom: 24px;
+        }
+
+        .process-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+        .process-card {
+            border: 1px solid var(--c-border-default);
+            border-radius: var(--r-md);
+            padding: 16px;
+            background: #050505;
+            transition: all var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .process-card:hover {
+            border-color: var(--c-accent);
+            box-shadow: 0 0 14px rgba(59,130,246,0.08);
+            transform: translateX(4px);
+        }
+        .process-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .process-number {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--c-accent);
+            background: #0a0a0a;
+            border: 1px solid var(--c-accent);
+            border-radius: var(--r-full);
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .process-title {
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+        .process-desc {
+            font-size: 0.7rem;
+            color: var(--c-text-secondary);
+            line-height: 1.5;
+        }
+        .process-wire {
+            display: flex;
+            gap: 5px;
+            margin-top: 4px;
+        }
+        .wire-sq {
+            background: #111;
+            border: 1px solid var(--c-border-subtle);
+            border-radius: 3px;
+            height: 25px;
+            width: 25px;
+        }
+        .wire-bar {
+            background: #111;
+            border: 1px solid var(--c-border-subtle);
+            border-radius: 3px;
+            height: 6px;
+        }
+
+        .tools-section {
+            border: 1px solid var(--c-border-default);
+            border-radius: var(--r-md);
+            padding: 14px;
+            background: #030303;
+            margin-bottom: 20px;
+        }
+        .tools-label {
+            font-size: 0.65rem;
+            color: var(--c-muted);
+            letter-spacing: 0.1em;
+            margin-bottom: 10px;
+        }
+        .tools-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .tool-badge {
+            border: 1px solid var(--c-border-strong);
+            border-radius: var(--r-full);
+            padding: 3px 12px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            transition: all var(--transition-smooth);
+            cursor: default;
+        }
+        .tool-badge:hover {
+            border-color: var(--c-accent);
+            color: #fff;
+            box-shadow: 0 0 8px var(--c-accent-glow);
+        }
+
+        .cta-design {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0 10px;
+        }
+        .btn-primary {
+            background: #fff;
+            color: #000;
+            font-weight: 700;
+            padding: 8px 24px;
+            border-radius: var(--r-full);
+            font-size: 0.85rem;
+            letter-spacing: 0.08em;
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition-smooth);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-primary:hover {
+            background: #e0e0e0;
+            box-shadow: 0 0 14px rgba(255,255,255,0.3);
+            transform: translateX(2px);
+        }
+
+        footer {
+            border-top: 1px solid var(--c-border-subtle);
+            padding-top: 20px;
+            margin-top: 24px;
+            font-size: 0.65rem;
+            color: var(--c-muted);
+            letter-spacing: 0.05em;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">NNX .DESIGN</div>
+        <a href="featured.html" class="back-link">← FEATURED</a>
+    </header>
+
+    <main>
+        <section class="design-section">
+            <div class="section-label">● UI/UX CRAFTSMANSHIP</div>
+            <h1 class="section-title">Design that converts.</h1>
+            <p class="section-sub">Proses desain dari riset ke handoff — setiap pixel punya alasan.</p>
+
+            <div class="process-grid">
+                <!-- Step 1 -->
+                <div class="process-card">
+                    <div class="process-header">
+                        <div class="process-number">1</div>
+                        <span class="process-title">Research & Discovery</span>
+                    </div>
+                    <div class="process-desc">Analisis audiens, kompetitor, dan kebutuhan bisnis. Output: user persona, journey map, dan moodboard.</div>
+                    <div class="process-wire">
+                        <div class="wire-sq"></div>
+                        <div class="wire-bar" style="width:40px;"></div>
+                        <div class="wire-bar" style="width:20px;"></div>
+                    </div>
+                </div>
+                <!-- Step 2 -->
+                <div class="process-card">
+                    <div class="process-header">
+                        <div class="process-number">2</div>
+                        <span class="process-title">Wireframe & Architecture</span>
+                    </div>
+                    <div class="process-desc">Struktur halaman, sitemap, dan wireframe low-fidelity. Fondasi navigasi yang kuat sebelum visual.</div>
+                    <div class="process-wire">
+                        <div class="wire-bar" style="width:60px;"></div>
+                        <div class="wire-bar" style="width:30px;"></div>
+                        <div class="wire-bar" style="width:15px;"></div>
+                    </div>
+                </div>
+                <!-- Step 3 -->
+                <div class="process-card">
+                    <div class="process-header">
+                        <div class="process-number">3</div>
+                        <span class="process-title">High-Fidelity Prototype</span>
+                    </div>
+                    <div class="process-desc">Desain visual detail, sistem warna, tipografi, dan komponen interaktif. Prototype klikable untuk tes pengguna.</div>
+                    <div class="process-wire">
+                        <div class="wire-sq"></div>
+                        <div class="wire-sq"></div>
+                        <div class="wire-sq"></div>
+                    </div>
+                </div>
+                <!-- Step 4 -->
+                <div class="process-card">
+                    <div class="process-header">
+                        <div class="process-number">4</div>
+                        <span class="process-title">Developer Handoff</span>
+                    </div>
+                    <div class="process-desc">Dokumentasi komponen, design tokens, dan spesifikasi untuk implementasi kode yang akurat.</div>
+                    <div class="process-wire">
+                        <div class="wire-bar" style="width:50px;"></div>
+                        <div class="wire-bar" style="width:25px;"></div>
+                        <div class="wire-sq"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tools-section">
+                <div class="tools-label">● DESIGN TOOLKIT</div>
+                <div class="tools-grid">
+                    <span class="tool-badge">Figma</span>
+                    <span class="tool-badge">Sketch</span>
+                    <span class="tool-badge">Adobe XD</span>
+                    <span class="tool-badge">Penpot</span>
+                    <span class="tool-badge">Framer</span>
+                    <span class="tool-badge">Lottie</span>
+                    <span class="tool-badge">Maze</span>
+                    <span class="tool-badge">Notion</span>
+                </div>
+            </div>
+
+            <div class="cta-design">
+                <a href="create.html" class="btn-primary">MULAI DESAIN <span>→</span></a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        © 2026 NNX STUDIO — Design Division<br>
+        Good design is good business.
+    </footer>
+</body>
+</html>

@@ -1,0 +1,891 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NNX .ROOT - Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        /* MAIN PALETTE */
+        --c-bg: #000000;
+        --c-surface: #0a0a0a;
+        --c-surface-raised: #0f0f0f;
+        --c-text: #ffffff;
+        --c-text-secondary: #a8a8a8;
+        --c-muted: #666666;
+
+        /* BORDERS */
+        --c-border-subtle: #1a1a1a;
+        --c-border-default: #2a2a2a;
+        --c-border-strong: #444444;
+        --c-border-accent: #555555;
+
+        /* ACCENT (superpower subtle glow) */
+        --c-accent: #3b82f6; /* biru elektrik halus */
+        --c-accent-glow: rgba(59, 130, 246, 0.15);
+
+        /* RADII */
+        --r-xs: 4px;
+        --r-sm: 6px;
+        --r-md: 12px;
+        --r-lg: 20px;
+        --r-full: 9999px;
+
+        /* SPACING */
+        --space-1: 4px;
+        --space-2: 8px;
+        --space-3: 12px;
+        --space-4: 16px;
+        --space-5: 24px;
+        --space-6: 32px;
+
+        /* TYPOGRAPHY */
+        --font-mono: "Space Mono", "Courier New", monospace;
+        --text-xs: 0.75rem;
+        --text-sm: 0.875rem;
+        --text-base: 1rem;
+        --text-lg: 1.25rem;
+        --text-xl: 1.5rem;
+
+        /* EFFECTS */
+        --transition-fast: 150ms ease;
+        --transition-smooth: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      body {
+        background: var(--c-bg);
+        color: var(--c-text);
+        font-family: var(--font-mono);
+        font-size: var(--text-sm);
+        line-height: 1.6;
+        letter-spacing: 0.01em;
+        max-width: 520px;
+        margin: 0 auto;
+        padding: var(--space-4) var(--space-4) 40px;
+        -webkit-font-smoothing: antialiased;
+        /* subtle background texture */
+        background-image:
+          radial-gradient(
+            circle at 20% 30%,
+            rgba(59, 130, 246, 0.03) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 80% 70%,
+            rgba(59, 130, 246, 0.02) 0%,
+            transparent 50%
+          );
+      }
+
+      /* ─── UTILITY ─── */
+      .ph {
+        border-radius: 3px;
+        background: #181818;
+        transition: background var(--transition-fast);
+      }
+      .ph2 {
+        border-radius: 3px;
+        background: #111;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: var(--space-1) var(--space-3);
+        border-radius: var(--r-full);
+        font-size: var(--text-xs);
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        white-space: nowrap;
+        transition: all var(--transition-smooth);
+        cursor: default;
+        backdrop-filter: blur(4px);
+        position: relative;
+      }
+
+      .pill-w {
+        background: #ffffff;
+        color: #000000;
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+      }
+      .pill-w:hover {
+        background: #e0e0e0;
+        transform: translateX(3px);
+        box-shadow: 0 0 12px rgba(255, 255, 255, 0.25);
+      }
+
+      .pill-o {
+        border: 1px solid var(--c-border-strong);
+        color: var(--c-text);
+      }
+      .pill-o:hover {
+        border-color: var(--c-accent);
+        color: #fff;
+        box-shadow: 0 0 10px var(--c-accent-glow);
+      }
+
+      .pill-sm {
+        padding: 2px 9px;
+        font-size: 0.7rem;
+      }
+
+      .dot-c {
+        width: 8px;
+        height: 8px;
+        border: 1px solid var(--c-border-strong);
+        border-radius: 50%;
+        flex-shrink: 0;
+        transition: all var(--transition-smooth);
+      }
+      .dot-c.active {
+        background: var(--c-accent);
+        border-color: var(--c-accent);
+        box-shadow: 0 0 8px var(--c-accent);
+      }
+
+      .check-sq {
+        width: 13px;
+        height: 13px;
+        border: 1px solid var(--c-border-strong);
+        border-radius: 2px;
+        flex-shrink: 0;
+        cursor: pointer;
+        transition: all var(--transition-smooth);
+      }
+      .check-sq:hover {
+        background: rgba(59, 130, 246, 0.15);
+        border-color: var(--c-accent);
+      }
+
+      /* ─── BRACKET ─── */
+      .bkt {
+        border-left: 1px solid var(--c-border-default);
+        border-top: 1px solid var(--c-border-default);
+        border-right: 1px solid var(--c-border-default);
+        border-bottom: none;
+        border-radius: var(--r-lg) var(--r-lg) 0 0;
+        box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.5);
+        transition: border-color var(--transition-fast);
+      }
+
+      /* ─── HEADER ─── */
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--c-border-subtle);
+        margin-bottom: var(--space-4);
+      }
+      .logo {
+        font-size: var(--text-base);
+        font-weight: 700;
+        letter-spacing: 0.15em;
+        background: linear-gradient(135deg, #fff 0%, #aaa 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.3));
+      }
+
+      /* ─── HERO ─── */
+      .hero {
+        background: var(--c-surface);
+        border: 1px solid var(--c-border-default);
+        border-radius: var(--r-lg);
+        padding: var(--space-4);
+        margin-bottom: var(--space-3);
+        transition:
+          border-color var(--transition-smooth),
+          box-shadow var(--transition-smooth);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+      }
+      .hero:hover {
+        border-color: var(--c-border-accent);
+        box-shadow: 0 4px 20px rgba(59, 130, 246, 0.08);
+      }
+      .hero-meta {
+        display: flex;
+        justify-content: space-between;
+        color: var(--c-text-secondary);
+        font-size: var(--text-xs);
+        margin-bottom: 18px;
+      }
+      .hero-title .fn {
+        color: var(--c-accent);
+        font-size: var(--text-xs);
+        margin-bottom: var(--space-1);
+        text-shadow: 0 0 6px var(--c-accent-glow);
+      }
+      .hero-title h1 {
+        font-size: var(--text-base);
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        margin-bottom: 5px;
+      }
+      .hero-title .svc {
+        color: var(--c-muted);
+        font-size: 0.7rem;
+        letter-spacing: 0.06em;
+      }
+      .hero-profile {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        padding-top: var(--space-3);
+        border-top: 1px solid var(--c-border-subtle);
+        gap: var(--space-2);
+      }
+      .avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: #1e1e1e;
+        border: 1px solid var(--c-border-default);
+        flex-shrink: 0;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 0 0 2px #000;
+        transition: box-shadow var(--transition-smooth);
+      }
+      .avatar:hover {
+        box-shadow: 0 0 0 2px var(--c-accent);
+      }
+      .avatar::after {
+        content: "NC";
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+        font-size: var(--text-sm);
+        font-weight: 700;
+        color: #888;
+        letter-spacing: 0.1em;
+      }
+      .profile-info {
+        flex: 1;
+        min-width: 0;
+      }
+      .pname .nm {
+        font-size: var(--text-base);
+        font-weight: 700;
+      }
+      .pname .badge {
+        border: 1px solid var(--c-border-strong);
+        border-radius: 3px;
+        font-size: 0.65rem;
+        padding: 1px 5px;
+        color: var(--c-text-secondary);
+      }
+      .pdesc {
+        font-size: var(--text-xs);
+        color: #ccc;
+      }
+      .psub {
+        font-size: 0.7rem;
+        color: var(--c-muted);
+        letter-spacing: 0.08em;
+      }
+      .socials {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-1);
+        flex-shrink: 0;
+      }
+
+      /* ─── BLUEPRINT & SIGNATURE ─── */
+      .bp-label {
+        position: absolute;
+        right: var(--space-3);
+        top: -8px;
+        background: #000;
+        padding: 0 6px;
+        font-size: 0.65rem;
+        color: var(--c-accent);
+        letter-spacing: 0.1em;
+        font-weight: 700;
+      }
+      .bp-inner {
+        border: 1px solid var(--c-border-subtle);
+        border-radius: var(--r-sm);
+        padding: var(--space-2);
+        background: #0c0c0c;
+        box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.8);
+      }
+      .bp-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: var(--space-2);
+        border-bottom: 1px solid var(--c-border-subtle);
+        margin-bottom: var(--space-2);
+      }
+      .bp-top-l {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .bp-grid {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 6px;
+      }
+      .bp-img {
+        border: 1px solid var(--c-border-subtle);
+        border-radius: var(--r-xs);
+        background: #0a0a0a;
+        height: 56px;
+        transition: border-color var(--transition-fast);
+      }
+      .bp-r1,
+      .bp-cell {
+        border: 1px solid var(--c-border-subtle);
+        border-radius: var(--r-xs);
+        background: #0a0a0a;
+      }
+      .bp-r1 {
+        height: 22px;
+      }
+      .bp-cell {
+        height: 25px;
+      }
+      .bp-r2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5px;
+      }
+
+      /* FEATURED wireframe cards */
+      .feat-card-inner {
+        background: #050505;
+        border: 1px solid var(--c-border-subtle);
+        border-radius: var(--r-sm);
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        height: 120px;
+        justify-content: space-between;
+        transition: all var(--transition-smooth);
+        box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
+      }
+      .feat-card-inner:hover {
+        border-color: var(--c-accent);
+        box-shadow: inset 0 0 20px rgba(59, 130, 246, 0.08);
+      }
+      .feat-wire {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .feat-wire .ph {
+        height: 4px;
+        border-radius: 2px;
+        background: #1a1a1a;
+      }
+
+      /* ─── FOOTER ICONS ─── */
+      .fi-btn {
+        width: 36px;
+        height: 30px;
+        border: 1px solid var(--c-border-default);
+        border-radius: var(--r-xs);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all var(--transition-smooth);
+        background: #0a0a0a;
+      }
+      .fi-btn:hover {
+        border-color: var(--c-accent);
+        background: #111;
+        box-shadow: 0 0 12px var(--c-accent-glow);
+      }
+      .fi-btn svg {
+        width: 16px;
+        height: 16px;
+        fill: none;
+        stroke: var(--c-text-secondary);
+        stroke-width: 1.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        transition: stroke var(--transition-fast);
+      }
+      .fi-btn:hover svg {
+        stroke: #fff;
+      }
+
+      /* ─── CTA ROW ─── */
+      .cta-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0;
+        padding: 6px 0 2px;
+      }
+      .cta-row .line {
+        flex: 1;
+        height: 1px;
+        background: var(--c-border-default);
+        max-width: 55px;
+        transition: background var(--transition-fast);
+      }
+      .cta-row .pill-w,
+      .cta-row .pill-o {
+        margin: 0 8px;
+      }
+
+      /* ─── DECORATIVE DOT (FEATURED) ─── */
+      .decor-dot {
+        position: absolute;
+        left: -6px;
+        top: 18px;
+        width: 12px;
+        height: 12px;
+        border: 1px solid var(--c-border-strong);
+        border-radius: 50%;
+        background: #000;
+        transition: all var(--transition-smooth);
+        animation: pulse-dot 2s infinite;
+      }
+      @keyframes pulse-dot {
+        0% {
+          box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.3);
+        }
+        70% {
+          box-shadow: 0 0 0 6px rgba(59, 130, 246, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header>
+      <div class="logo">NNX .ROOT</div>
+      <a href="studio.html" class="pill pill-w" style="font-size:0.75rem;letter-spacing:0.1em; text-decoration:none;">NNX STUDIO</a>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-meta">
+        <span>Makassar, Indonesia</span>
+        <span>WITA: 00:00 (GMT+8)</span>
+      </div>
+      <div class="hero-title">
+        <div class="fn">▶ NNX .ROOT();</div>
+        <h1>Let's Build Something that Matters</h1>
+        <div class="svc">Websites | SaaS | Web Apps | Mobile Apps</div>
+      </div>
+      <div class="hero-profile">
+        <div class="avatar"></div>
+        <div class="profile-info">
+          <div class="pname">
+            <svg
+              width="12"
+              height="12"
+              viewBox="0 0 16 16"
+              fill="var(--c-text-secondary)"
+              xmlns="http://www.w3.org/2000/svg"
+              style="flex-shrink: 0"
+            >
+              <path
+                d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38
+                        0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13
+                        -.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66
+                        .07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15
+                        -.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27
+                        .68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12
+                        .51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48
+                        0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"
+              />
+            </svg>
+            <span class="nm">_n.clo</span>
+            <a
+              href="miniportfolio.html"
+              class="badge"
+              style="text-decoration: none; color: var(--c-text-secondary)"
+              >Portfolio</a
+            >
+          </div>
+          <div class="pdesc">Hybrid Dev from Scratch.</div>
+          <div class="psub">PIXELS // CODE // DATA</div>
+        </div>
+        <div class="socials">
+          <a
+            href="blog.html"
+            class="pill pill-o pill-sm"
+            style="text-decoration: none"
+            >BLOG</a
+          >
+          <span class="pill pill-w pill-sm" style="gap: 4px">
+            <svg
+              width="9"
+              height="9"
+              viewBox="0 0 192 192"
+              fill="#000"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M141.537 88.988a66.667 66.667 0 0 0-2.518-1.143c-1.482-27.307-16.403-42.94-41.457-43.1h-.34c-14.986 0-27.449 6.396-35.12 18.036l13.779 9.452c5.73-8.695 14.724-10.548 21.348-10.548h.229c8.249.053 14.474 2.452 18.503 7.129 2.932 3.405 4.893 8.111 5.864 14.05-7.314-1.243-15.224-1.626-23.68-1.14-23.82 1.372-39.134 15.265-38.105 34.569.522 9.792 5.4 18.216 13.735 23.719 7.047 4.652 16.124 6.927 25.557 6.412 12.458-.683 22.231-5.436 29.049-14.127 5.178-6.6 8.453-15.153 9.899-25.93 5.937 3.583 10.337 8.298 12.767 13.966 4.132 9.635 4.373 25.468-8.546 38.376-11.319 11.308-24.925 16.2-45.488 16.351-22.809-.169-40.06-7.484-51.274-21.741C35.238 139.966 29.811 120.682 29.608 96c.203-24.682 5.63-43.966 16.133-57.317C56.954 24.425 74.206 17.11 97.015 16.941c22.975.17 40.526 7.52 52.171 21.847 5.71 7.026 10.015 15.86 12.853 26.162l16.147-4.308c-3.44-12.68-8.853-23.606-16.219-32.668C147.036 9.607 125.202.195 97.144 0h-.36C68.769.195 47.199 9.653 32.652 28.157 19.769 44.674 13.096 67.489 12.879 96v.072c.217 28.511 6.89 51.326 19.773 67.843 14.547 18.504 36.117 27.962 64.136 28.157h.36c24.842-.169 42.36-6.68 56.799-21.098 18.798-18.768 18.23-42.22 12.066-56.551-4.457-10.402-13.027-18.808-24.476-23.435Zm-42.612 39.343c-10.436.572-21.286-4.099-21.821-14.078-.4-7.512 5.34-15.882 22.646-16.874a94.521 94.521 0 0 1 5.465-.156c6.133 0 11.862.6 17.047 1.754-1.939 24.154-13.954 28.713-23.337 29.354Z"
+              />
+            </svg>
+            THREADS
+          </span>
+          <span class="pill pill-o pill-sm" style="gap: 4px">
+            <svg
+              width="9"
+              height="9"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#ccc"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="0.8" fill="#ccc" stroke="none" />
+            </svg>
+            INSTAGRAM
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- WEBSITE CUSTOM -->
+    <div style="margin-bottom: 14px">
+      <section class="bkt" style="padding: 18px 16px 16px; text-align: center">
+        <div style="margin-bottom: 12px">
+          <span class="pill pill-w" style="font-size: 0.75rem; gap: 5px">
+            <a href="website-custom.html" class="pill pill-w" style="font-size:0.75rem;gap:5px; text-decoration:none; color:inherit;">
+    <span style="width:6px;height:6px;background:#000;border-radius:2px;display:inline-block;"></span>
+    WEBSITE CUSTOM
+</a>
+        </div>
+        <h2
+          style="
+            font-size: var(--text-xl);
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            margin: 0 0 14px;
+          "
+        >
+          WE WORK YOUR IDEAS
+        </h2>
+        <div
+          style="
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 18px;
+          "
+        >
+          <a
+            href="plan.html"
+            class="pill pill-o"
+            style="padding: 4px 18px; text-decoration: none"
+            >PLAN</a
+          >
+
+          <a
+            href="bootcamp.html"
+            class="pill pill-o"
+            style="padding: 4px 18px; text-decoration: none"
+            >BOOTCAMP</a
+          >
+        </div>
+        <div
+          style="
+            border: 1px solid var(--c-border-default);
+            border-radius: var(--r-md);
+            padding: 14px;
+            position: relative;
+            text-align: left;
+            margin: 0 auto 4px;
+          "
+        >
+          <div class="bp-label">● Blueprint</div>
+          <div class="bp-inner">
+            <div class="bp-top">
+              <div class="bp-top-l">
+                <div class="dot-c active"></div>
+                <div
+                  class="ph"
+                  style="width: 40px; height: 6px; background: #222"
+                ></div>
+              </div>
+              <div
+                class="ph"
+                style="width: 24px; height: 6px; background: #222"
+              ></div>
+            </div>
+            <div class="bp-grid">
+              <div class="bp-img"></div>
+              <div class="bp-r">
+                <div class="bp-r1"></div>
+                <div class="bp-r2">
+                  <div class="bp-cell"></div>
+                  <div class="bp-cell"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="cta-row">
+        <div class="line"></div>
+        <a
+          href="create.html"
+          class="pill pill-w"
+          style="
+            padding: 5px 20px;
+            font-size: 0.85rem;
+            gap: 8px;
+            text-decoration: none;
+          "
+          >CREATE <span>→</span></a
+        >
+        <a
+          href="roadmap.html"
+          class="pill pill-o"
+          style="
+            padding: 4px 18px;
+            color: var(--c-muted);
+            text-decoration: none;
+          "
+          >ROADMAP</a
+        >
+        <div class="line"></div>
+      </div>
+    </div>
+
+    <!-- SIGNATURE + START/SHOWCASE -->
+    <div style="margin-bottom: 4px">
+      <div
+        style="
+          border: 1px solid var(--c-border-default);
+          border-radius: var(--r-lg);
+          padding: 16px;
+          position: relative;
+          background: var(--c-surface);
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        "
+      >
+        <div class="bp-label">● Signature</div>
+        <div
+          style="
+            border: 1px solid var(--c-border-default);
+            border-radius: var(--r-md);
+            padding: 14px;
+            position: relative;
+            text-align: left;
+            margin: 0 auto 4px;
+          "
+        >
+          <div class="bp-inner">
+            <div class="bp-top">
+              <div class="bp-top-l">
+                <div class="dot-c active"></div>
+                <div
+                  class="ph"
+                  style="width: 50px; height: 6px; background: #222"
+                ></div>
+              </div>
+              <div
+                class="ph"
+                style="width: 20px; height: 6px; background: #222"
+              ></div>
+            </div>
+            <div class="bp-grid">
+              <div class="bp-img" style="height: 48px"></div>
+              <div class="bp-r">
+                <div class="bp-r1" style="height: 18px"></div>
+                <div class="bp-r2">
+                  <div class="bp-cell" style="height: 20px"></div>
+                  <div class="bp-cell" style="height: 20px"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cta-row" style="margin-top: 12px">
+        <div class="line"></div>
+        <a
+          href="start.html"
+          class="pill pill-w"
+          style="
+            padding: 5px 20px;
+            font-size: 0.85rem;
+            gap: 8px;
+            text-decoration: none;
+          "
+          >START <span>→</span></a
+        >
+        <a
+          href="showcase.html"
+          class="pill pill-o"
+          style="
+            padding: 4px 18px;
+            color: var(--c-muted);
+            text-decoration: none;
+          "
+          >SHOWCASE</a
+        >
+        <div class="line"></div>
+      </div>
+    </div>
+
+    <!-- FEATURED -->
+    <section
+      style="
+        border: 1px solid var(--c-border-default);
+        border-radius: var(--r-lg);
+        padding: 16px;
+        position: relative;
+        margin-left: 12px;
+        margin-top: 24px;
+        background: var(--c-surface);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+      "
+    >
+      <div class="decor-dot"></div>
+      <a
+        href="featured.html"
+        class="pill pill-w pill-sm"
+        style="text-decoration: none"
+        >FEATURED</a
+      >
+      <div
+        style="
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 8px;
+          margin-top: 12px;
+        "
+      >
+        <div class="feat-card-inner">
+          <div class="feat-wire">
+            <div class="ph" style="width: 70%"></div>
+            <div class="ph" style="width: 40%"></div>
+            <div class="ph" style="width: 90%"></div>
+            <div class="ph" style="width: 50%"></div>
+          </div>
+          <a
+            href="design.html"
+            class="pill pill-o pill-sm"
+            style="align-self: flex-end; text-decoration: none"
+            >DESIGN</a
+          >
+        </div>
+        <div class="feat-card-inner">
+          <div class="feat-wire">
+            <div class="ph" style="width: 80%"></div>
+            <div class="ph" style="width: 30%"></div>
+            <div class="ph" style="width: 60%"></div>
+            <div class="ph" style="width: 45%"></div>
+          </div>
+          <a
+            href="analysis.html"
+            class="pill pill-o pill-sm"
+            style="align-self: flex-end; text-decoration: none"
+            >ANALYSIS</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECT + MARKETPLACE -->
+    <div class="cta-row" style="margin-top: 14px">
+      <div class="line"></div>
+      <a
+        href="project.html"
+        class="pill pill-w"
+        style="
+          padding: 5px 20px;
+          font-size: 0.85rem;
+          gap: 8px;
+          text-decoration: none;
+        "
+        >PROJECT <span>→</span></a
+      >
+      <a
+        href="marketplace.html"
+        class="pill pill-o"
+        style="padding: 4px 18px; color: var(--c-muted); text-decoration: none"
+        >MARKETPLACE</a
+      >
+      <div class="line"></div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer
+      style="
+        padding-top: 20px;
+        border-top: 1px solid var(--c-border-subtle);
+        margin-top: 28px;
+      "
+    >
+      <div style="font-size: var(--text-xs); color: #999; margin-bottom: 8px">
+        Creative Tecnologist _
+      </div>
+      <div
+        style="
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          margin-bottom: 10px;
+        "
+      >
+        <div class="fi-btn" title="Email">
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <polyline points="3,5 12,13 21,5" />
+          </svg>
+        </div>
+        <div class="fi-btn" title="Message">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+            />
+          </svg>
+        </div>
+        <div class="fi-btn" title="Phone">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.18h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.16 6.16l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"
+            />
+          </svg>
+        </div>
+        <span style="font-size: var(--text-xs); color: #aaa; margin-left: 4px"
+          >Digital Product Builder</span
+        >
+      </div>
+      <div
+        style="font-size: 0.7rem; color: var(--c-muted); letter-spacing: 0.02em"
+      >
+        © 2026 — NNX STUDIO | _n.clo | All systems operational
+      </div>
+    </footer>
+  </body>
+</html>

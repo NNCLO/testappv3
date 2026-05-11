@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NNX .ANALYSIS — Data-Driven Insights</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --c-bg: #000;
+            --c-surface: #0a0a0a;
+            --c-surface-raised: #0f0f0f;
+            --c-text: #fff;
+            --c-text-secondary: #a8a8a8;
+            --c-muted: #666;
+            --c-border-subtle: #1a1a1a;
+            --c-border-default: #2a2a2a;
+            --c-border-strong: #444;
+            --c-accent: #3b82f6;
+            --c-accent-glow: rgba(59,130,246,0.15);
+            --r-xs: 4px;
+            --r-sm: 6px;
+            --r-md: 12px;
+            --r-lg: 20px;
+            --r-full: 9999px;
+            --space-1: 4px;
+            --space-2: 8px;
+            --space-3: 12px;
+            --space-4: 16px;
+            --space-5: 24px;
+            --font-mono: 'Space Mono', monospace;
+            --transition-fast: 150ms ease;
+            --transition-smooth: 250ms cubic-bezier(0.4,0,0.2,1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: var(--c-bg);
+            background-image: radial-gradient(circle at 30% 70%, rgba(59,130,246,0.03) 0%, transparent 60%);
+            color: var(--c-text);
+            font-family: var(--font-mono);
+            font-size: 14px;
+            line-height: 1.6;
+            max-width: 520px;
+            margin: 0 auto;
+            padding: 16px 16px 40px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--c-border-subtle);
+            margin-bottom: var(--space-4);
+        }
+        .logo {
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            background: linear-gradient(135deg, #fff, #aaa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 4px rgba(255,255,255,0.3));
+        }
+        .back-link {
+            color: var(--c-text-secondary);
+            font-size: 0.75rem;
+            text-decoration: none;
+            border: 1px solid var(--c-border-strong);
+            padding: 4px 12px;
+            border-radius: var(--r-full);
+            letter-spacing: 0.08em;
+            transition: all var(--transition-smooth);
+        }
+        .back-link:hover {
+            border-color: var(--c-accent);
+            color: #fff;
+            box-shadow: 0 0 10px var(--c-accent-glow);
+        }
+
+        .analysis-section {
+            border: 1px solid var(--c-border-default);
+            border-radius: var(--r-lg);
+            padding: 20px 16px;
+            margin-bottom: 16px;
+            background: var(--c-surface);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+        }
+        .section-label {
+            font-size: 0.7rem;
+            color: var(--c-accent);
+            letter-spacing: 0.15em;
+            margin-bottom: 8px;
+        }
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .section-sub {
+            color: var(--c-muted);
+            font-size: 0.75rem;
+            margin-bottom: 24px;
+        }
+
+        /* Process steps */
+        .process-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+        .process-card {
+            border: 1px solid var(--c-border-default);
+            border-radius: var(--r-md);
+            padding: 16px;
+            background: #050505;
+            transition: all var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .process-card:hover {
+            border-color: var(--c-accent);
+            box-shadow: 0 0 14px rgba(59,130,246,0.08);
+            transform: translateX(4px);
+        }
+        .process-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .process-number {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--c-accent);
+            background: #0a0a0a;
+            border: 1px solid var(--c-accent);
+            border-radius: var(--r-full);
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .process-title {
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+        .process-desc {
+            font-size: 0.7rem;
+            color: var(--c-text-secondary);
+            line-height: 1.5;
+        }
+        .process-chart {
+            display: flex;
+            align-items: flex-end;
+            gap: 6px;
+            height: 30px;
+        }
+        .bar {
+            background: #111;
+            border: 1px solid var(--c-border-subtle);
+            border-radius: 2px 2px 0 0;
+            width: 12px;
+            transition: height var(--transition-smooth);
+        }
+        .process-card:hover .bar { background: #1a1a1a; }
+
+        /* Tools section */
+        .tools-section {
+            border: 1px solid var(--c-border-default);
+            border-radius: var(--r-md);
+            padding: 14px;
+            background: #030303;
+            margin-bottom: 20px;
+        }
+        .tools-label {
+            font-size: 0.65rem;
+            color: var(--c-muted);
+            letter-spacing: 0.1em;
+            margin-bottom: 10px;
+        }
+        .tools-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .tool-badge {
+            border: 1px solid var(--c-border-strong);
+            border-radius: var(--r-full);
+            padding: 3px 12px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            transition: all var(--transition-smooth);
+            cursor: default;
+        }
+        .tool-badge:hover {
+            border-color: var(--c-accent);
+            color: #fff;
+            box-shadow: 0 0 8px var(--c-accent-glow);
+        }
+
+        /* KPIs snapshot */
+        .kpi-snapshot {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        .kpi-card {
+            background: #030303;
+            border: 1px solid var(--c-border-default);
+            border-radius: var(--r-sm);
+            padding: 10px;
+            text-align: center;
+            transition: all var(--transition-smooth);
+        }
+        .kpi-card:hover {
+            border-color: var(--c-accent);
+            box-shadow: 0 0 8px rgba(59,130,246,0.1);
+        }
+        .kpi-value {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--c-accent);
+            display: block;
+        }
+        .kpi-label {
+            font-size: 0.6rem;
+            color: var(--c-muted);
+            letter-spacing: 0.06em;
+            margin-top: 4px;
+        }
+
+        .cta-analysis {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0 10px;
+        }
+        .btn-primary {
+            background: #fff;
+            color: #000;
+            font-weight: 700;
+            padding: 8px 24px;
+            border-radius: var(--r-full);
+            font-size: 0.85rem;
+            letter-spacing: 0.08em;
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition-smooth);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-primary:hover {
+            background: #e0e0e0;
+            box-shadow: 0 0 14px rgba(255,255,255,0.3);
+            transform: translateX(2px);
+        }
+
+        footer {
+            border-top: 1px solid var(--c-border-subtle);
+            padding-top: 20px;
+            margin-top: 24px;
+            font-size: 0.65rem;
+            color: var(--c-muted);
+            letter-spacing: 0.05em;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">NNX .ANALYSIS</div>
+        <a href="featured.html" class="back-link">← FEATURED</a>
+    </header>
+
+    <main>
+        <section class="analysis-section">
+            <div class="section-label">● DATA-DRIVEN INSIGHTS</div>
+            <h1 class="section-title">Decisions backed by data.</h1>
+            <p class="section-sub">Dari data mentah ke rekomendasi strategis — tanpa asumsi.</p>
+
+            <!-- KPI snapshot -->
+            <div class="kpi-snapshot">
+                <div class="kpi-card">
+                    <span class="kpi-value">98%</span>
+                    <span class="kpi-label">Accuracy</span>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-value">+42%</span>
+                    <span class="kpi-label">Conversion</span>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-value">1.2s</span>
+                    <span class="kpi-label">Load Time</span>
+                </div>
+            </div>
+
+            <div class="process-grid">
+                <!-- Step 1 -->
+                <div class="process-card">
+                    <div class="process-header">
+                        <div class="process-number">1</div>
+                        <span class="process-title">Data Collection</span>
+                    </div>
+                    <div class="process-desc">Kumpulkan data dari berbagai sumber: analytics, server logs, survey, dan feedback pengguna.</div>
+                    <div class="process-chart">
+                        <div class="bar" style="height:10px;"></div>
+                        <div class="bar" style="height:18px;"></div>
+                        <div class="bar" style="height:6px;"></div>
+                        <div class="bar" style="height:22px;"></div>
+                        <div class="bar" style="height:14px;"></div>
+                        <div class="bar" style="height:25px;"></div>
+                    </div>
+                </div>
+                <!-- Step 2 -->
+                <div class="process-card">
+                    <div class="process-header">
+                        <div class="process-number">2</div>
+                        <span class="process-title">Cleaning & Processing</span>
+                    </div>
+                    <div class="process-desc">Bersihkan noise, normalisasi, dan strukturkan data agar siap dianalisis.</div>
+                    <div class="process-chart">
+                        <div class="bar" style="height:15px;"></div>
+                        <div class="bar" style="height:20px;"></div>
+                        <div class="bar" style="height:12px;"></div>
+                        <div class="bar" style="height:28px;"></div>
+                        <div class="bar" style="height:18px;"></div>
+                    </div>
+                </div>
+                <!-- Step 3 -->
+                <div class="process-card">
+                    <div class="process-header">
+                        <div class="process-number">3</div>
+                        <span class="process-title">Insight Generation</span>
+                    </div>
+                    <div class="process-desc">Analisis statistik, identifikasi pola, heatmap, funnel, dan segmentasi pengguna. Temukan apa yang bekerja.</div>
+                    <div class="process-chart">
+                        <div class="bar" style="height:8px;"></div>
+                        <div class="bar" style="height:30px;"></div>
+                        <div class="bar" style="height:16px;"></div>
+                        <div class="bar" style="height:22px;"></div>
+                        <div class="bar" style="height:12px;"></div>
+                        <div class="bar" style="height:26px;"></div>
+                    </div>
+                </div>
+                <!-- Step 4 -->
+                <div class="process-card">
+                    <div class="process-header">
+                        <div class="process-number">4</div>
+                        <span class="process-title">Optimization</span>
+                    </div>
+                    <div class="process-desc">A/B testing, personalisasi, dan rekomendasi aksi. Implementasi berkelanjutan untuk pertumbuhan.</div>
+                    <div class="process-chart">
+                        <div class="bar" style="height:12px;"></div>
+                        <div class="bar" style="height:24px;"></div>
+                        <div class="bar" style="height:10px;"></div>
+                        <div class="bar" style="height:30px;"></div>
+                        <div class="bar" style="height:20px;"></div>
+                        <div class="bar" style="height:15px;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tools-section">
+                <div class="tools-label">● ANALYSIS TOOLKIT</div>
+                <div class="tools-grid">
+                    <span class="tool-badge">Google Analytics</span>
+                    <span class="tool-badge">Hotjar</span>
+                    <span class="tool-badge">Mixpanel</span>
+                    <span class="tool-badge">Amplitude</span>
+                    <span class="tool-badge">Tableau</span>
+                    <span class="tool-badge">Looker</span>
+                    <span class="tool-badge">Power BI</span>
+                    <span class="tool-badge">Optimizely</span>
+                    <span class="tool-badge">SQL</span>
+                    <span class="tool-badge">Python</span>
+                </div>
+            </div>
+
+            <div class="cta-analysis">
+                <a href="start.html" class="btn-primary">MULAI ANALISIS <span>→</span></a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        © 2026 NNX STUDIO — Analysis Division<br>
+        In data we trust, in insights we grow.
+    </footer>
+</body>
+</html>

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NNX .BLOG — Thoughts & Updates</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --c-bg: #000;
+            --c-surface: #0a0a0a;
+            --c-surface-raised: #0f0f0f;
+            --c-text: #fff;
+            --c-text-secondary: #a8a8a8;
+            --c-muted: #666;
+            --c-border-subtle: #1a1a1a;
+            --c-border-default: #2a2a2a;
+            --c-border-strong: #444;
+            --c-accent: #3b82f6;
+            --c-accent-glow: rgba(59,130,246,0.15);
+            --r-xs: 4px;
+            --r-sm: 6px;
+            --r-md: 12px;
+            --r-lg: 20px;
+            --r-full: 9999px;
+            --space-1: 4px;
+            --space-2: 8px;
+            --space-3: 12px;
+            --space-4: 16px;
+            --space-5: 24px;
+            --font-mono: 'Space Mono', monospace;
+            --transition-fast: 150ms ease;
+            --transition-smooth: 250ms cubic-bezier(0.4,0,0.2,1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: var(--c-bg);
+            background-image: radial-gradient(circle at 40% 50%, rgba(59,130,246,0.03) 0%, transparent 70%);
+            color: var(--c-text);
+            font-family: var(--font-mono);
+            font-size: 14px;
+            line-height: 1.6;
+            max-width: 520px;
+            margin: 0 auto;
+            padding: 16px 16px 40px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--c-border-subtle);
+            margin-bottom: var(--space-4);
+        }
+        .logo {
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            background: linear-gradient(135deg, #fff, #aaa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 4px rgba(255,255,255,0.3));
+        }
+        .back-link {
+            color: var(--c-text-secondary);
+            font-size: 0.75rem;
+            text-decoration: none;
+            border: 1px solid var(--c-border-strong);
+            padding: 4px 12px;
+            border-radius: var(--r-full);
+            letter-spacing: 0.08em;
+            transition: all var(--transition-smooth);
+        }
+        .back-link:hover {
+            border-color: var(--c-accent);
+            color: #fff;
+            box-shadow: 0 0 10px var(--c-accent-glow);
+        }
+
+        .blog-section {
+            border: 1px solid var(--c-border-default);
+            border-radius: var(--r-lg);
+            padding: 20px 16px;
+            margin-bottom: 16px;
+            background: var(--c-surface);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+        }
+        .section-label {
+            font-size: 0.7rem;
+            color: var(--c-accent);
+            letter-spacing: 0.15em;
+            margin-bottom: 8px;
+        }
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .section-sub {
+            color: var(--c-muted);
+            font-size: 0.75rem;
+            margin-bottom: 24px;
+        }
+
+        /* Filter */
+        .filter-row {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        .filter-pill {
+            border: 1px solid var(--c-border-strong);
+            border-radius: var(--r-full);
+            padding: 3px 12px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+            transition: all var(--transition-smooth);
+            background: transparent;
+            color: var(--c-text-secondary);
+        }
+        .filter-pill.active,
+        .filter-pill:hover {
+            border-color: var(--c-accent);
+            color: #fff;
+            box-shadow: 0 0 8px var(--c-accent-glow);
+        }
+
+        /* Article grid */
+        .article-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+        .article-card {
+            border: 1px solid var(--c-border-default);
+            border-radius: var(--r-md);
+            padding: 14px;
+            background: #050505;
+            transition: all var(--transition-smooth);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .article-card:hover {
+            border-color: var(--c-accent);
+            box-shadow: 0 0 14px rgba(59,130,246,0.1);
+            transform: translateX(3px);
+        }
+        .article-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.6rem;
+            color: var(--c-muted);
+            letter-spacing: 0.04em;
+        }
+        .article-title {
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 0.04em;
+        }
+        .article-excerpt {
+            font-size: 0.7rem;
+            color: var(--c-text-secondary);
+            line-height: 1.5;
+        }
+        .article-wire {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+        }
+        .wire-line {
+            background: #1a1a1a;
+            border-radius: 2px;
+            height: 4px;
+        }
+        .article-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .article-tag {
+            font-size: 0.55rem;
+            border: 1px solid var(--c-border-strong);
+            border-radius: var(--r-full);
+            padding: 2px 8px;
+            color: var(--c-muted);
+            letter-spacing: 0.04em;
+        }
+        .read-more {
+            font-size: 0.6rem;
+            font-weight: 700;
+            color: var(--c-accent);
+            text-decoration: none;
+            letter-spacing: 0.06em;
+        }
+        .read-more:hover {
+            text-decoration: underline;
+        }
+
+        .cta-blog {
+            display: flex;
+            justify-content: center;
+            margin: 10px 0;
+        }
+        .btn-primary {
+            background: #fff;
+            color: #000;
+            font-weight: 700;
+            padding: 8px 24px;
+            border-radius: var(--r-full);
+            font-size: 0.85rem;
+            letter-spacing: 0.08em;
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition-smooth);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-primary:hover {
+            background: #e0e0e0;
+            box-shadow: 0 0 14px rgba(255,255,255,0.3);
+            transform: translateX(2px);
+        }
+
+        footer {
+            border-top: 1px solid var(--c-border-subtle);
+            padding-top: 20px;
+            margin-top: 24px;
+            font-size: 0.65rem;
+            color: var(--c-muted);
+            letter-spacing: 0.05em;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">NNX .BLOG</div>
+        <a href="index.html" class="back-link">← STUDIO</a>
+    </header>
+
+    <main>
+        <section class="blog-section">
+            <div class="section-label">● THOUGHTS & UPDATES</div>
+            <h1 class="section-title">Behind the build.</h1>
+            <p class="section-sub">Artikel, tutorial, dan catatan perjalanan membangun produk digital.</p>
+
+            <div class="filter-row">
+                <span class="filter-pill active">All</span>
+                <span class="filter-pill">Tech</span>
+                <span class="filter-pill">Design</span>
+                <span class="filter-pill">Process</span>
+                <span class="filter-pill">Update</span>
+            </div>
+
+            <div class="article-grid">
+                <!-- Article 1 -->
+                <div class="article-card">
+                    <div class="article-meta">
+                        <span>12 Mei 2026</span>
+                        <span>5 min read</span>
+                    </div>
+                    <div class="article-title">Membangun Design System dari Nol</div>
+                    <div class="article-excerpt">Bagaimana kami menciptakan fondasi visual yang scalable untuk semua produk NNX. Dari token hingga komponen.</div>
+                    <div class="article-wire">
+                        <div class="wire-line" style="width:30%;"></div>
+                        <div class="wire-line" style="width:15%;"></div>
+                        <div class="wire-line" style="width:20%;"></div>
+                    </div>
+                    <div class="article-footer">
+                        <span class="article-tag">Design</span>
+                        <a href="#" class="read-more">READ →</a>
+                    </div>
+                </div>
+
+                <!-- Article 2 -->
+                <div class="article-card">
+                    <div class="article-meta">
+                        <span>8 Mei 2026</span>
+                        <span>3 min read</span>
+                    </div>
+                    <div class="article-title">Optimasi Performa: Dari 3s ke 0.6s</div>
+                    <div class="article-excerpt">Teknik lazy loading, code splitting, dan CDN yang kami terapkan untuk akselerasi halaman.</div>
+                    <div class="article-wire">
+                        <div class="wire-line" style="width:45%;"></div>
+                        <div class="wire-line" style="width:10%;"></div>
+                    </div>
+                    <div class="article-footer">
+                        <span class="article-tag">Tech</span>
+                        <a href="#" class="read-more">READ →</a>
+                    </div>
+                </div>
+
+                <!-- Article 3 -->
+                <div class="article-card">
+                    <div class="article-meta">
+                        <span>1 Mei 2026</span>
+                        <span>4 min read</span>
+                    </div>
+                    <div class="article-title">Brutalist Design: Mengapa Kami Memilihnya</div>
+                    <div class="article-excerpt">Filosofi di balik estetika mentah, monospace, dan gelap yang menjadi identitas NNX.</div>
+                    <div class="article-wire">
+                        <div class="wire-line" style="width:25%;"></div>
+                        <div class="wire-line" style="width:35%;"></div>
+                    </div>
+                    <div class="article-footer">
+                        <span class="article-tag">Process</span>
+                        <a href="#" class="read-more">READ →</a>
+                    </div>
+                </div>
+
+                <!-- Article 4 -->
+                <div class="article-card">
+                    <div class="article-meta">
+                        <span>24 Apr 2026</span>
+                        <span>6 min read</span>
+                    </div>
+                    <div class="article-title">Workflow Kolaborasi Designer-Developer</div>
+                    <div class="article-excerpt">Jembatan antara Figma dan kode: bagaimana kami menyelaraskan dua dunia tanpa gesekan.</div>
+                    <div class="article-wire">
+                        <div class="wire-line" style="width:50%;"></div>
+                        <div class="wire-line" style="width:15%;"></div>
+                        <div class="wire-line" style="width:10%;"></div>
+                    </div>
+                    <div class="article-footer">
+                        <span class="article-tag">Process</span>
+                        <a href="#" class="read-more">READ →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cta-blog">
+                <a href="#" class="btn-primary">LIHAT SEMUA ARTIKEL <span>→</span></a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        © 2026 NNX STUDIO — Blog Division<br>
+        Words from the workshop.
+    </footer>
+</body>
+</html>
